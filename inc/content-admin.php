@@ -97,6 +97,11 @@ function khaghani_content_export(){
     $phone_menu=$phone_menu_id?wp_get_nav_menu_object($phone_menu_id):false;
     $contact['phone_menu']=$phone_menu instanceof WP_Term?(string)$phone_menu->term_id:'';
     $contact['phone_menu_slug']=$phone_menu instanceof WP_Term?(string)$phone_menu->slug:'';
+    $has_social_managed=!empty($options['header_1']['social_networks_managed'])||(isset($options['header_1']['social_networks'])&&is_array($options['header_1']['social_networks']));
+    if($has_social_managed){
+        $contact['social_networks_managed']='1';
+        $contact['social_networks']=khaghani_sanitize_social_networks($options['header_1']['social_networks']??[]);
+    }
     return [
         'version'=>1,
         'shared'=>(array)get_option('khaghani_shared_copy',[]),
@@ -114,6 +119,17 @@ function khaghani_content_import($json){
         if(!isset($data[$key])||!is_array($data[$key]))return new WP_Error('format');
         foreach($data[$key] as $field=>$value){
             if($key==='contact'&&$field==='phone_menu'&&((is_int($value)&&$value>=0)||(is_string($value)&&($value===''||ctype_digit($value)))))continue;
+            if($key==='contact'&&$field==='social_networks_managed'&&($value==='0'||$value==='1'||$value===0||$value===1||is_bool($value)))continue;
+            if($key==='contact'&&$field==='social_networks'){
+                if(!is_array($value)||count($value)>50)return new WP_Error('format');
+                foreach($value as $item){
+                    if(!is_array($item))return new WP_Error('format');
+                    foreach($item as $item_val){
+                        if(!is_string($item_val)&&!is_int($item_val)&&!is_bool($item_val))return new WP_Error('format');
+                    }
+                }
+                continue;
+            }
             if(!is_string($value))return new WP_Error('format');
         }
     }

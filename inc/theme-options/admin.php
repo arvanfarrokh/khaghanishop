@@ -31,7 +31,9 @@ add_action('admin_init','khaghani_register_settings');
 function khaghani_sanitize_options($input){
 $input=is_array($input)?$input:[];
 $hero=is_array($input['hero']??null)?$input['hero']:[];
-$old_hero=(array)(get_option('khaghani_options',[])['hero']??[]);
+$old_options=(array)get_option('khaghani_options',[]);
+$old_hero=(array)($old_options['hero']??[]);
+$old_header=(array)($old_options['header_1']??[]);
 $defaults=khaghani_contact_defaults();
 $header=is_array($input['header_1']??null)?$input['header_1']:[];
 $brands=[];
@@ -46,8 +48,7 @@ $search=is_array($input['search']??null)?$input['search']:[];
 $legacy_search=is_array($hero['search']??null)?$hero['search']:[];
 $suggestions=array_filter(array_map('sanitize_text_field',array_map('trim',explode(',',(string)($search['suggestions']??$legacy_search['suggestions']??'')))));
 
-return [
-'header_1'=>[
+$clean_header=[
 'phone'=>sanitize_text_field($header['phone']??$defaults['phone']),
 'phone_menu'=>khaghani_sanitize_phone_menu_id($header['phone_menu']??0),
 'address'=>sanitize_textarea_field($header['address']??$defaults['address']),
@@ -57,7 +58,18 @@ return [
 'hours'=>sanitize_text_field($header['hours']??$defaults['hours']),
 'instagram_url'=>esc_url_raw($header['instagram_url']??$defaults['instagram_url']),
 'whatsapp_url'=>esc_url_raw($header['whatsapp_url']??$defaults['whatsapp_url']),
-],
+];
+
+if(array_key_exists('social_networks_managed',$header)||array_key_exists('social_networks',$header)){
+$clean_header['social_networks_managed']=!empty($header['social_networks_managed'])?1:0;
+$clean_header['social_networks']=khaghani_sanitize_social_networks($header['social_networks']??[]);
+}elseif(!empty($old_header['social_networks_managed'])||isset($old_header['social_networks'])){
+$clean_header['social_networks_managed']=!empty($old_header['social_networks_managed'])?1:0;
+$clean_header['social_networks']=khaghani_sanitize_social_networks($old_header['social_networks']??[]);
+}
+
+return [
+'header_1'=>$clean_header,
 'hero'=>array_replace($old_hero,['brands'=>array_values(array_unique($brands))]),
 'search'=>[
 'suggestions'=>implode(',',$suggestions)
@@ -187,8 +199,33 @@ function khaghani_admin_assets($hook){
 if($hook!=='toplevel_page_khaghani-settings')return;
 $uri=get_template_directory_uri();
 $dir=get_template_directory();
+wp_enqueue_media();
 wp_enqueue_style('khaghani-admin-settings',$uri.'/assets/css/admin-settings.css',[],filemtime($dir.'/assets/css/admin-settings.css'));
 wp_enqueue_script('khaghani-admin-settings',$uri.'/assets/js/admin-settings.js',[],filemtime($dir.'/assets/js/admin-settings.js'),true);
 wp_enqueue_script('khaghani-admin-hero',$uri.'/assets/js/admin-hero.js',['jquery'],filemtime($dir.'/assets/js/admin-hero.js'),true);
+wp_enqueue_script('khaghani-admin-social-networks',$uri.'/assets/js/admin-social-networks.js',[],filemtime($dir.'/assets/js/admin-social-networks.js'),true);
+
+$previews=[];
+foreach(array_keys(khaghani_social_builtin_icons()) as $icon_key){
+$previews[$icon_key]=khaghani_social_icon_svg($icon_key,false);
+}
+wp_localize_script('khaghani-admin-social-networks','khaghaniSocialAdmin',[
+'ajaxUrl'=>admin_url('admin-ajax.php'),
+'nonce'=>wp_create_nonce('khaghani_social_admin'),
+'builtinPreviews'=>$previews,
+'i18n'=>[
+'defaultTitle'=>'شبکه اجتماعی جدید',
+'mediaTitle'=>'انتخاب آیکون یا تصویر شبکه اجتماعی',
+'mediaButton'=>'استفاده از این تصویر',
+'noSvg'=>'فایلی انتخاب نشده',
+'noMedia'=>'تصویری انتخاب نشده',
+'uploading'=>'در حال بررسی امنیتی و بارگذاری SVG...',
+'uploadSuccess'=>'آیکون SVG پس از پاک‌سازی امنیتی ذخیره شد.',
+'uploadError'=>'بارگذاری فایل SVG ناموفق بود.',
+'svgOnly'=>'فقط فایل با پسوند .svg مجاز است.',
+'svgTooLarge'=>'حجم فایل SVG باید کمتر از ۱۲۸ کیلوبایت باشد.',
+'mediaUnavailable'=>'کتابخانه رسانه وردپرس در دسترس نیست.',
+],
+]);
 }
 add_action('admin_enqueue_scripts','khaghani_admin_assets');

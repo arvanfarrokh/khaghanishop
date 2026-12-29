@@ -11,8 +11,7 @@ $phone_items=khaghani_get_telephone_menu_items(true);
 $primary_phone=$phone_items[0]??null;
 $phone=$primary_phone?$primary_phone['number']:'';
 $phone_url=$primary_phone?$primary_phone['href']:'';
-$whatsapp=esc_url((string)($contact['whatsapp_url']??''));
-$instagram=esc_url((string)($contact['instagram_url']??''));
+$social_networks=khaghani_get_social_networks(true);
 $address=trim((string)($contact['address']??''));
 $map_url=khaghani_get_map_url();
 $email=sanitize_email((string)($contact['email']??''));
@@ -90,7 +89,7 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
 
 <?php if($body!==''): ?><div class="container contact-page-content"><?php echo $body; ?></div><?php endif; ?>
 
-<?php if($phone_items||$whatsapp||$instagram||$address||$email||$hours): ?>
+<?php if($phone_items||$social_networks||$address||$email||$hours): ?>
 <section class="contact-methods">
     <div class="container">
 
@@ -113,33 +112,23 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
                 </div>
             </div><?php endif; ?>
 
-            <?php if($whatsapp): ?><a href="<?php echo esc_url($whatsapp); ?>" target="_blank" rel="noopener noreferrer" class="contact-method-card contact-method-whatsapp">
+            <?php foreach($social_networks as $social):
+                $social_class=khaghani_social_card_modifier_class($social);
+                $social_cta=$social['cta']!==''?$social['cta']:sprintf(__('مشاهده %s','khaghani-shop'),$social['label']);
+            ?><a href="<?php echo esc_url($social['url'],['http','https']); ?>" target="_blank" rel="noopener noreferrer" class="contact-method-card <?php echo esc_attr($social_class); ?>">
                 <span class="contact-method-icon" aria-hidden="true">
-                    <?php echo khaghani_contact_icon('whatsapp'); ?>
+                    <?php echo khaghani_render_social_icon($social); ?>
                 </span>
                 <span class="contact-method-content">
-                    <?php khaghani_copy_line('contact','contact_whatsapp_title','strong'); ?>
-                    <?php khaghani_copy_line('contact','contact_whatsapp_description','small'); ?>
-                    <b><?php echo esc_html(khaghani_copy('contact','contact_whatsapp_link')); ?></b>
+                    <strong><?php echo esc_html($social['label']); ?></strong>
+                    <?php if($social['description']!==''): ?><small><?php echo esc_html($social['description']); ?></small><?php endif; ?>
+                    <b><?php echo esc_html($social_cta); ?></b>
                 </span>
                 <span class="contact-method-arrow" aria-hidden="true">
                     <?php echo khaghani_contact_icon('arrow-left'); ?>
                 </span>
-            </a><?php endif; ?>
-
-            <?php if($instagram): ?><a href="<?php echo esc_url($instagram); ?>" target="_blank" rel="noopener noreferrer" class="contact-method-card contact-method-instagram">
-                <span class="contact-method-icon" aria-hidden="true">
-                    <?php echo khaghani_contact_icon('instagram'); ?>
-                </span>
-                <span class="contact-method-content">
-                    <?php khaghani_copy_line('contact','contact_instagram_title','strong'); ?>
-                    <?php khaghani_copy_line('contact','contact_instagram_description','small'); ?>
-                    <b><?php echo esc_html(khaghani_copy('contact','contact_instagram_link')); ?></b>
-                </span>
-                <span class="contact-method-arrow" aria-hidden="true">
-                    <?php echo khaghani_contact_icon('arrow-left'); ?>
-                </span>
-            </a><?php endif; ?>
+                <span class="screen-reader-text"><?php esc_html_e(' (در زبانه جدید باز می‌شود)','khaghani-shop'); ?></span>
+            </a><?php endforeach; ?>
 
             <?php if($address): ?><div class="contact-method-card contact-method-address">
                 <span class="contact-method-icon" aria-hidden="true"><?php echo khaghani_contact_icon('location'); ?></span>

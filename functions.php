@@ -9,6 +9,7 @@ if ( ! khaghani_license_is_valid() ) {
 require_once get_template_directory().'/inc/setup.php';
 require_once get_template_directory().'/inc/enqueue.php';
 require_once get_template_directory().'/inc/contact.php';
+require_once get_template_directory().'/inc/social-networks.php';
 require_once get_template_directory().'/inc/content.php';
 if(is_admin())require_once get_template_directory().'/inc/content-admin.php';
 require_once get_template_directory().'/inc/theme-options/admin.php';

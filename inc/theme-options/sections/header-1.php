@@ -25,7 +25,6 @@ add_settings_field('khaghani_header_1_email','ایمیل فروشگاه','khagha
 add_settings_field('khaghani_header_1_hours','ساعات پاسخ‌گویی','khaghani_header_1_hours_field','khaghani-settings','khaghani_header_1',['label_for'=>'khaghani_header_1_hours']);
 add_settings_field('khaghani_header_1_instagram','پیوند اینستاگرام (فوتر / پیش‌فرض)','khaghani_header_1_instagram_field','khaghani-settings','khaghani_header_1',['label_for'=>'khaghani_header_1_instagram']);
 add_settings_field('khaghani_header_1_whatsapp','پیوند واتساپ (پیش‌فرض)','khaghani_header_1_whatsapp_field','khaghani-settings','khaghani_header_1',['label_for'=>'khaghani_header_1_whatsapp']);
-add_settings_field('khaghani_header_1_social_networks','شبکه‌های اجتماعی صفحه تماس','khaghani_header_1_social_networks_field','khaghani-settings','khaghani_header_1',['class'=>'kh-settings__social-row']);
 }
 
 function khaghani_header_1_phone_field(){
@@ -111,88 +110,106 @@ if($icon_id>0&&'attachment'===get_post_type($icon_id)){
 	$file=get_attached_file($icon_id);
 	$attachment_label=$file?basename((string)$file):('#'.$icon_id);
 }
+$preview_markup=khaghani_render_social_icon(['icon_type'=>$icon_type,'icon_key'=>$icon_key,'icon_id'=>$icon_id]);
 ?>
-<div class="kh-social-item" data-social-item>
+<article class="kh-social-item<?php if(!$enabled)echo ' is-disabled'; ?>" data-social-item>
 	<input type="hidden" name="<?php echo esc_attr($prefix.'[id]'); ?>" data-field="id" value="<?php echo esc_attr($id); ?>">
-	<div class="kh-social-item__head">
-		<div class="kh-social-item__preview" data-social-preview aria-hidden="true">
-			<?php echo khaghani_render_social_icon(['icon_type'=>$icon_type,'icon_key'=>$icon_key,'icon_id'=>$icon_id]); ?>
+
+	<header class="kh-social-item__head">
+		<div class="kh-social-item__identity">
+			<div class="kh-social-item__preview kh-social-item__preview--header" data-social-preview aria-hidden="true">
+				<?php echo $preview_markup; ?>
+			</div>
+			<strong class="kh-social-item__title" data-social-heading><?php echo esc_html($label!==''?$label:'شبکه اجتماعی جدید'); ?></strong>
 		</div>
-		<strong class="kh-social-item__title" data-social-heading><?php echo esc_html($label!==''?$label:'شبکه اجتماعی جدید'); ?></strong>
-		<label class="kh-social-item__toggle">
-			<input type="checkbox" name="<?php echo esc_attr($prefix.'[enabled]'); ?>" data-field="enabled" value="1"<?php checked($enabled); ?>>
-			<span>فعال در صفحه تماس</span>
-		</label>
-		<div class="kh-social-item__controls">
-			<button type="button" class="button button-small" data-social-move="up" aria-label="انتقال به بالا">↑</button>
-			<button type="button" class="button button-small" data-social-move="down" aria-label="انتقال به پایین">↓</button>
-			<button type="button" class="button button-small button-link-delete" data-social-remove>حذف</button>
+		<div class="kh-social-item__head-actions">
+			<label class="kh-social-item__toggle">
+				<input type="checkbox" name="<?php echo esc_attr($prefix.'[enabled]'); ?>" data-field="enabled" value="1"<?php checked($enabled); ?>>
+				<span>فعال در صفحه تماس</span>
+			</label>
+			<div class="kh-social-item__controls" role="group" aria-label="ترتیب و حذف">
+				<button type="button" class="button kh-social-item__move-btn" data-social-move="up" aria-label="انتقال به بالا" title="انتقال به بالا">↑</button>
+				<button type="button" class="button kh-social-item__move-btn" data-social-move="down" aria-label="انتقال به پایین" title="انتقال به پایین">↓</button>
+				<button type="button" class="button button-link-delete kh-social-item__delete-btn" data-social-remove>حذف</button>
+			</div>
 		</div>
-	</div>
+	</header>
 
 	<div class="kh-social-item__grid">
-		<label>
-			<span>نام شبکه اجتماعی</span>
+		<label class="kh-social-field">
+			<span class="kh-social-field__label">نام شبکه اجتماعی</span>
 			<input type="text" name="<?php echo esc_attr($prefix.'[label]'); ?>" data-field="label" value="<?php echo esc_attr($label); ?>" placeholder="مثلاً: تلگرام، لینکدین، واتساپ">
 		</label>
-		<label>
-			<span>پیوند پروفایل (URL)</span>
+		<label class="kh-social-field">
+			<span class="kh-social-field__label">پیوند پروفایل (URL)</span>
 			<input type="url" name="<?php echo esc_attr($prefix.'[url]'); ?>" data-field="url" value="<?php echo esc_attr($url); ?>" dir="ltr" placeholder="https://...">
 		</label>
-		<label>
-			<span>توضیح کوتاه کارت (اختیاری)</span>
+		<label class="kh-social-field">
+			<span class="kh-social-field__label">توضیح کوتاه کارت (اختیاری)</span>
 			<input type="text" name="<?php echo esc_attr($prefix.'[description]'); ?>" data-field="description" value="<?php echo esc_attr($description); ?>" placeholder="مثلاً: کانال رسمی و پاسخ‌گویی سریع">
 		</label>
-		<label>
-			<span>متن پیوند کارت (اختیاری)</span>
+		<label class="kh-social-field">
+			<span class="kh-social-field__label">متن پیوند کارت (اختیاری)</span>
 			<input type="text" name="<?php echo esc_attr($prefix.'[cta]'); ?>" data-field="cta" value="<?php echo esc_attr($cta); ?>" placeholder="مثلاً: عضویت در کانال">
 		</label>
 	</div>
 
-	<div class="kh-social-item__icon-bar">
-		<label class="kh-social-item__icon-type">
-			<span>منبع آیکون</span>
-			<select name="<?php echo esc_attr($prefix.'[icon_type]'); ?>" data-field="icon_type">
-				<option value="builtin"<?php selected($icon_type,'builtin'); ?>>آیکون پیش‌فرض قالب</option>
-				<option value="svg"<?php selected($icon_type,'svg'); ?>>بارگذاری فایل SVG امن</option>
-				<option value="media"<?php selected($icon_type,'media'); ?>>انتخاب از کتابخانه رسانه</option>
-			</select>
-		</label>
+	<div class="kh-social-item__icon-section">
+		<div class="kh-social-item__icon-section-head">
+			<span class="kh-social-item__icon-section-title">تنظیمات آیکون</span>
+		</div>
+		<div class="kh-social-item__icon-bar">
+			<div class="kh-social-item__icon-preview-box">
+				<span class="kh-social-field__label">پیش‌نمایش</span>
+				<div class="kh-social-item__preview kh-social-item__preview--large" data-social-preview aria-hidden="true">
+					<?php echo $preview_markup; ?>
+				</div>
+			</div>
 
-		<div class="kh-social-item__source" data-icon-panel="builtin"<?php if($icon_type!=='builtin')echo ' hidden'; ?>>
-			<label>
-				<span>انتخاب آیکون پیش‌فرض</span>
-				<select name="<?php echo esc_attr($prefix.'[icon_key]'); ?>" data-field="icon_key">
-					<?php foreach($builtin_icons as $key=>$info): ?>
-						<option value="<?php echo esc_attr($key); ?>"<?php selected($icon_key,$key); ?>><?php echo esc_html($info['label']); ?></option>
-					<?php endforeach; ?>
+			<label class="kh-social-field kh-social-item__icon-type">
+				<span class="kh-social-field__label">منبع آیکون</span>
+				<select name="<?php echo esc_attr($prefix.'[icon_type]'); ?>" data-field="icon_type">
+					<option value="builtin"<?php selected($icon_type,'builtin'); ?>>آیکون پیش‌فرض قالب</option>
+					<option value="svg"<?php selected($icon_type,'svg'); ?>>بارگذاری فایل SVG امن</option>
+					<option value="media"<?php selected($icon_type,'media'); ?>>انتخاب از کتابخانه رسانه</option>
 				</select>
 			</label>
-		</div>
 
-		<div class="kh-social-item__source kh-social-item__source--upload" data-icon-panel="svg"<?php if($icon_type!=='svg')echo ' hidden'; ?>>
-			<span>فایل SVG سفارشی (پاک‌سازی امنیتی خودکار، حداکثر ۱۲۸ کیلوبایت)</span>
-			<div class="kh-social-item__media-actions">
-				<input type="file" accept=".svg,image/svg+xml" class="kh-social-item__file-input" data-social-svg-file hidden>
-				<button type="button" class="button" data-social-upload-svg>بارگذاری فایل SVG</button>
-				<button type="button" class="button button-link-delete" data-social-clear-icon<?php if($icon_id<1||$icon_type!=='svg')echo ' hidden'; ?>>حذف آیکون</button>
-				<span class="kh-social-item__filename" data-social-filename><?php echo esc_html($icon_type==='svg'&&$attachment_label!==''?$attachment_label:'فایلی انتخاب نشده'); ?></span>
+			<div class="kh-social-item__source" data-icon-panel="builtin"<?php if($icon_type!=='builtin')echo ' hidden'; ?>>
+				<label class="kh-social-field">
+					<span class="kh-social-field__label">انتخاب آیکون پیش‌فرض</span>
+					<select name="<?php echo esc_attr($prefix.'[icon_key]'); ?>" data-field="icon_key">
+						<?php foreach($builtin_icons as $key=>$info): ?>
+							<option value="<?php echo esc_attr($key); ?>"<?php selected($icon_key,$key); ?>><?php echo esc_html($info['label']); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
 			</div>
-		</div>
 
-		<div class="kh-social-item__source kh-social-item__source--media" data-icon-panel="media"<?php if($icon_type!=='media')echo ' hidden'; ?>>
-			<span>تصویر از کتابخانه رسانه وردپرس</span>
-			<div class="kh-social-item__media-actions">
-				<button type="button" class="button" data-social-pick-media>انتخاب از کتابخانه رسانه</button>
-				<button type="button" class="button button-link-delete" data-social-clear-icon<?php if($icon_id<1||$icon_type!=='media')echo ' hidden'; ?>>حذف تصویر</button>
-				<span class="kh-social-item__filename" data-social-media-filename><?php echo esc_html($icon_type==='media'&&$attachment_label!==''?$attachment_label:'تصویری انتخاب نشده'); ?></span>
+			<div class="kh-social-item__source kh-social-item__source--upload" data-icon-panel="svg"<?php if($icon_type!=='svg')echo ' hidden'; ?>>
+				<span class="kh-social-field__label">فایل SVG سفارشی (پاک‌سازی امنیتی خودکار، حداکثر ۱۲۸ کیلوبایت)</span>
+				<div class="kh-social-item__media-actions">
+					<input type="file" accept=".svg,image/svg+xml" class="kh-social-item__file-input" data-social-svg-file hidden>
+					<button type="button" class="button" data-social-upload-svg>بارگذاری فایل SVG</button>
+					<button type="button" class="button button-link-delete" data-social-clear-icon<?php if($icon_id<1||$icon_type!=='svg')echo ' hidden'; ?>>حذف آیکون</button>
+					<span class="kh-social-item__filename" data-social-filename><?php echo esc_html($icon_type==='svg'&&$attachment_label!==''?$attachment_label:'فایلی انتخاب نشده'); ?></span>
+				</div>
+			</div>
+
+			<div class="kh-social-item__source kh-social-item__source--media" data-icon-panel="media"<?php if($icon_type!=='media')echo ' hidden'; ?>>
+				<span class="kh-social-field__label">تصویر از کتابخانه رسانه وردپرس</span>
+				<div class="kh-social-item__media-actions">
+					<button type="button" class="button" data-social-pick-media>انتخاب از کتابخانه رسانه</button>
+					<button type="button" class="button button-link-delete" data-social-clear-icon<?php if($icon_id<1||$icon_type!=='media')echo ' hidden'; ?>>حذف تصویر</button>
+					<span class="kh-social-item__filename" data-social-media-filename><?php echo esc_html($icon_type==='media'&&$attachment_label!==''?$attachment_label:'تصویری انتخاب نشده'); ?></span>
+				</div>
 			</div>
 		</div>
 
 		<input type="hidden" name="<?php echo esc_attr($prefix.'[icon_id]'); ?>" data-field="icon_id" value="<?php echo esc_attr($icon_id>0?(string)$icon_id:''); ?>">
 		<p class="kh-social-item__status" data-social-status role="status" aria-live="polite" hidden></p>
 	</div>
-</div>
+</article>
 <?php
 }
 
@@ -202,7 +219,6 @@ $builtin_icons=khaghani_social_builtin_icons();
 ?>
 <div class="kh-social-manager" data-social-manager>
 	<input type="hidden" name="khaghani_options[header_1][social_networks_managed]" value="1">
-	<p class="description kh-social-manager__intro">شبکه‌های اجتماعی نمایش‌داده‌شده در صفحه تماس با ما را اضافه، ویرایش، فعال/غیرفعال و مرتب کنید. برای هر شبکه می‌توانید آیکون پیش‌فرض قالب، فایل SVG پاک‌سازی‌شده یا تصویر از کتابخانه رسانه انتخاب کنید.</p>
 	<div class="kh-social-manager__list" data-social-list>
 		<?php foreach($items as $idx=>$item): ?>
 			<?php khaghani_render_social_admin_row($idx,$item,$builtin_icons); ?>
@@ -210,7 +226,7 @@ $builtin_icons=khaghani_social_builtin_icons();
 	</div>
 	<p class="kh-social-manager__empty" data-social-empty<?php if(!empty($items))echo ' hidden'; ?>>هنوز شبکه اجتماعی ثبت نشده است. با دکمه زیر اولین شبکه را اضافه کنید.</p>
 	<div class="kh-social-manager__footer">
-		<button type="button" class="button button-secondary" data-social-add>+ افزودن شبکه اجتماعی</button>
+		<button type="button" class="button button-secondary kh-social-manager__add-btn" data-social-add>+ افزودن شبکه اجتماعی</button>
 	</div>
 	<template id="kh-social-row-template">
 		<?php khaghani_render_social_admin_row('__INDEX__',[
@@ -226,5 +242,19 @@ $builtin_icons=khaghani_social_builtin_icons();
 		],$builtin_icons); ?>
 	</template>
 </div>
+<?php
+}
+
+function khaghani_render_contact_social_section(){
+?>
+<section class="kh-social-section" aria-labelledby="kh-social-section-title">
+	<header class="kh-social-section__head">
+		<div class="kh-social-section__head-text">
+			<h3 id="kh-social-section-title">شبکه‌های اجتماعی صفحه تماس</h3>
+			<p class="description">شبکه‌های اجتماعی نمایش‌داده‌شده در صفحه تماس با ما را اضافه، ویرایش، فعال/غیرفعال و مرتب کنید. برای هر شبکه می‌توانید آیکون پیش‌فرض قالب، فایل SVG پاک‌سازی‌شده یا تصویر از کتابخانه رسانه انتخاب کنید.</p>
+		</div>
+	</header>
+	<?php khaghani_header_1_social_networks_field(); ?>
+</section>
 <?php
 }

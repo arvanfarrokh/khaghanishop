@@ -47,12 +47,23 @@
         container.replaceChildren(img);
     };
 
+    const updateRowSvgPreviews = (row, svgMarkup) => {
+        row.querySelectorAll('[data-social-preview]').forEach(container => {
+            renderSvgPreview(container, svgMarkup);
+        });
+    };
+
+    const updateRowImagePreviews = (row, url) => {
+        row.querySelectorAll('[data-social-preview]').forEach(container => {
+            renderImagePreview(container, url);
+        });
+    };
+
     const updateBuiltinPreview = (row) => {
-        const preview = row.querySelector('[data-social-preview]');
         const select = row.querySelector('[data-field="icon_key"]');
-        if (!preview || !select) return;
+        if (!select) return;
         const markup = previews[select.value] || previews.globe || '';
-        renderSvgPreview(preview, markup);
+        updateRowSvgPreviews(row, markup);
     };
 
     const syncIconPanels = (row) => {
@@ -145,10 +156,9 @@
 
             const iconIdInput = row.querySelector('[data-field="icon_id"]');
             const filenameEl = row.querySelector('[data-social-filename]');
-            const preview = row.querySelector('[data-social-preview]');
             if (iconIdInput) iconIdInput.value = String(payload.data.attachment_id || '');
             if (filenameEl) filenameEl.textContent = payload.data.filename || file.name;
-            if (preview && payload.data.svg) renderSvgPreview(preview, payload.data.svg);
+            if (payload.data.svg) updateRowSvgPreviews(row, payload.data.svg);
             syncIconPanels(row);
             setStatus(row, i18n.uploadSuccess || 'آیکون SVG پس از پاک‌سازی امنیتی ذخیره شد.', false);
         } catch (_err) {
@@ -178,14 +188,13 @@
             const attachment = selection.toJSON();
             const iconIdInput = row.querySelector('[data-field="icon_id"]');
             const filenameEl = row.querySelector('[data-social-media-filename]');
-            const preview = row.querySelector('[data-social-preview]');
             const thumbUrl = attachment.sizes && attachment.sizes.thumbnail
                 ? attachment.sizes.thumbnail.url
                 : attachment.url;
 
             if (iconIdInput) iconIdInput.value = String(attachment.id || '');
             if (filenameEl) filenameEl.textContent = attachment.filename || attachment.title || ('#' + attachment.id);
-            if (preview && thumbUrl) renderImagePreview(preview, thumbUrl);
+            if (thumbUrl) updateRowImagePreviews(row, thumbUrl);
             syncIconPanels(row);
             setStatus(row, '');
         });
@@ -262,6 +271,11 @@
 
         if (target.matches('[data-field="icon_key"]')) {
             updateBuiltinPreview(row);
+            return;
+        }
+
+        if (target.matches('[data-field="enabled"]') && target instanceof HTMLInputElement) {
+            row.classList.toggle('is-disabled', !target.checked);
             return;
         }
 

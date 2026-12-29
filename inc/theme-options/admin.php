@@ -129,6 +129,7 @@ function khaghani_settings_page(){
                             <table class="form-table" role="presentation"><tbody>
                                 <?php do_settings_fields('khaghani-settings',$field_section); ?>
                             </tbody></table>
+                            <?php if($key==='contact'&&function_exists('khaghani_render_contact_social_section'))khaghani_render_contact_social_section(); ?>
                             <div class="kh-settings__actions">
                                 <span>این دکمه تغییرات تماس، صفحه نخست و جستجو را با هم ذخیره می‌کند.</span>
                                 <button type="submit" class="button button-primary">ذخیره تنظیمات قالب</button>

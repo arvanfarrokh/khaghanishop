@@ -197,3 +197,24 @@ if($address!=='')$locations[]=['name'=>get_bloginfo('name'),'address'=>$address,
 }
 return $locations;
 }
+
+/**
+ * Return a standardized 24x24 outline SVG icon for the Contact Us page.
+ * All icons share uniform stroke geometry and decorative accessibility attributes.
+ */
+function khaghani_contact_icon($name){
+$icons=[
+'phone'=>'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>',
+'whatsapp'=>'<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z"/><path d="M9.5 9.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.2-.2.4-.1.6.5 1 1.4 1.9 2.4 2.4.2.1.4.1.6-.1l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.5-2.4.2-2.2-.7-4.5-3-5.2-5.2-.3-.9-.2-1.8.2-2.4Z"/>',
+'instagram'=>'<rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+'location'=>'<path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+'email'=>'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/>',
+'clock'=>'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/>',
+'arrow-left'=>'<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+'shield-check'=>'<path d="M12 2.5 4.5 5.8v5.4c0 4.9 3.3 9.2 7.5 10.3 4.2-1.1 7.5-5.4 7.5-10.3V5.8L12 2.5Z"/><path d="m9 12.2 2.1 2.1 4.2-4.4"/>',
+'help-circle'=>'<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.5a2.7 2.7 0 0 1 5.1.9c0 1.7-2.5 2.3-2.5 3.6"/><path d="M12 17.2h.01"/>',
+];
+if(!isset($icons[$name]))return '';
+$slug=sanitize_html_class((string)$name);
+return '<svg class="contact-icon contact-icon--'.esc_attr($slug).'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.$icons[$name].'</svg>';
+}

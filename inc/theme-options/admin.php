@@ -49,6 +49,7 @@ $suggestions=array_filter(array_map('sanitize_text_field',array_map('trim',explo
 return [
 'header_1'=>[
 'phone'=>sanitize_text_field($header['phone']??$defaults['phone']),
+'phone_menu'=>khaghani_sanitize_phone_menu_id($header['phone_menu']??0),
 'address'=>sanitize_textarea_field($header['address']??$defaults['address']),
 'map_url'=>esc_url_raw($header['map_url']??$defaults['map_url']),
 'locations'=>sanitize_textarea_field($header['locations']??$defaults['locations']),

@@ -10,6 +10,14 @@ add_settings_field(
 'khaghani_header_1',
 ['label_for'=>'khaghani_header_1_phone']
 );
+add_settings_field(
+'khaghani_header_1_phone_menu',
+'منوی شماره‌های تماس',
+'khaghani_header_1_phone_menu_field',
+'khaghani-settings',
+'khaghani_header_1',
+['label_for'=>'khaghani_header_1_phone_menu']
+);
 add_settings_field('khaghani_header_1_address','نشانی فروشگاه','khaghani_header_1_address_field','khaghani-settings','khaghani_header_1',['label_for'=>'khaghani_header_1_address']);
 add_settings_field('khaghani_header_1_locations','نشانی شعبه‌ها','khaghani_header_1_locations_field','khaghani-settings','khaghani_header_1',['label_for'=>'khaghani_header_1_locations']);
 add_settings_field('khaghani_header_1_map_url','پیوند معتبر نقشه (اختیاری)','khaghani_header_1_map_url_field','khaghani-settings','khaghani_header_1',['label_for'=>'khaghani_header_1_map_url']);
@@ -24,7 +32,33 @@ $contact=khaghani_get_contact_info();
 $value=$contact['phone']??'';
 ?>
 <input type="tel" id="khaghani_header_1_phone" name="khaghani_options[header_1][phone]" value="<?php echo esc_attr($value); ?>" class="regular-text" dir="ltr" placeholder="09127095231">
-<p class="description">این شماره در هدر، صفحه تماس و دکمه تماس سریع موبایل استفاده می‌شود.</p>
+<p class="description">این شماره در هدر، دکمه تماس سریع موبایل و به‌عنوان شماره جایگزین (در صورت انتخاب نشدن منوی تلفن) در فوتر و صفحه تماس استفاده می‌شود.</p>
+<?php
+}
+
+function khaghani_header_1_phone_menu_field(){
+$selected=khaghani_get_phone_menu_id();
+$menus=wp_get_nav_menus(['orderby'=>'name']);
+if(!is_array($menus))$menus=[];
+$menus_url=admin_url('nav-menus.php');
+$valid_items=$selected?khaghani_get_telephone_menu_items(false):[];
+?>
+<select id="khaghani_header_1_phone_menu" name="khaghani_options[header_1][phone_menu]" class="regular-text">
+    <option value="0"<?php selected($selected,0); ?>><?php esc_html_e('— انتخاب نشده (استفاده از شماره تلفن پیش‌فرض) —','khaghani-shop'); ?></option>
+    <?php foreach($menus as $menu): if(!$menu instanceof WP_Term)continue; ?>
+        <option value="<?php echo esc_attr((string)$menu->term_id); ?>"<?php selected($selected,(int)$menu->term_id); ?>><?php echo esc_html($menu->name); ?></option>
+    <?php endforeach; ?>
+</select>
+<p class="description">
+    <?php esc_html_e('یک فهرست وردپرس با پیوندهای دلخواه از نوع','khaghani-shop'); ?>
+    <code dir="ltr">tel:031XXXXXXXX</code>
+    <?php esc_html_e('و عنوان‌های دلخواه (مانند دفتر مرکزی، مدیر فروش، پشتیبانی) در','khaghani-shop'); ?>
+    <a href="<?php echo esc_url($menus_url); ?>"><?php esc_html_e('نمایش ← فهرست‌ها','khaghani-shop'); ?></a>
+    <?php esc_html_e('بسازید و اینجا انتخاب کنید تا به‌صورت هماهنگ در فوتر و صفحه تماس نمایش داده شود. فقط پیوندهای معتبر tel: نمایش داده می‌شوند.','khaghani-shop'); ?>
+</p>
+<?php if($selected>0&&!$valid_items): ?>
+    <p class="description"><?php esc_html_e('هشدار: فهرست انتخاب‌شده در حال حاضر هیچ پیوند معتبر tel: ندارد؛ تا زمان افزودن شماره معتبر، شماره تلفن پیش‌فرض نمایش داده می‌شود.','khaghani-shop'); ?></p>
+<?php endif; ?>
 <?php
 }
 

@@ -3,6 +3,8 @@ defined( 'ABSPATH' ) || exit;
 $contact=khaghani_get_contact_info();
 $phone=trim((string)($contact['phone']??''));
 $phone_link=khaghani_get_phone_link($phone);
+$phone_items=khaghani_get_telephone_menu_items(true);
+$quick_phone=($phone&&$phone_link)?['href'=>'tel:'.$phone_link,'number'=>$phone]:($phone_items[0]??null);
 $address=trim((string)($contact['address']??''));
 $map_url=khaghani_get_map_url();
 $email=sanitize_email((string)($contact['email']??''));
@@ -77,9 +79,9 @@ if(is_wp_error($categories))$categories=[];
                         <?php if($map_url): ?><a href="<?php echo esc_url($map_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($address); ?></a><?php else: ?><span><?php echo esc_html($address); ?></span><?php endif; ?>
                     </li><?php endif; ?>
 
-                    <?php if($phone&&$phone_link): ?><li>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1260D5" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <a href="<?php echo esc_url('tel:'.$phone_link); ?>" dir="ltr"><?php echo esc_html($phone); ?></a>
+                    <?php if($phone_items): ?><li class="footer-contact-phones">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <?php get_template_part('template-parts/components/phone-list',null,['items'=>$phone_items,'context'=>'footer']); ?>
                     </li><?php endif; ?>
 
                     <?php if($email): ?><li>
@@ -153,4 +155,4 @@ if(is_wp_error($categories))$categories=[];
     </div>
 </div>
 
-  <?php if($phone&&$phone_link): ?><a class="kh-quick-call" href="<?php echo esc_url('tel:'.$phone_link); ?>" aria-label="تماس سریع با فروشگاه، <?php echo esc_attr($phone); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>تماس سریع: <?php echo esc_html($phone); ?></span></a><?php endif; ?>
+  <?php if($quick_phone): ?><a class="kh-quick-call" href="<?php echo esc_url($quick_phone['href'],['tel']); ?>" aria-label="<?php echo esc_attr(sprintf(__('تماس سریع با فروشگاه، %s','khaghani-shop'),$quick_phone['number'])); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span><?php esc_html_e('تماس سریع:','khaghani-shop'); ?> <bdi dir="ltr"><?php echo esc_html($quick_phone['number']); ?></bdi></span></a><?php endif; ?>

@@ -57,6 +57,14 @@
 .contact-page .contact-method-arrow{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#f5f8fc;color:var(--cp-blue);transition:all .25s ease}
 .contact-page .contact-method-arrow svg{width:17px;height:17px}
 .contact-page .contact-method-card:hover .contact-method-arrow{background:var(--cp-blue);color:#fff}
+.contact-page .contact-method-call--list{align-items:flex-start}
+.contact-page .contact-method-call--list:hover{transform:none}
+.contact-page .kh-phone-list--contact{margin-top:var(--space-2);gap:var(--space-2)}
+.contact-page .kh-phone-list--contact .kh-phone-list__link{align-items:center;justify-content:space-between;gap:6px 12px;min-height:42px;padding:8px 12px;border:1px solid var(--cp-border);border-radius:var(--radius-sm);background:var(--bg-light);color:var(--cp-dark)}
+.contact-page .kh-phone-list--contact .kh-phone-list__link:hover{border-color:var(--cp-blue);background:var(--cp-light);color:var(--cp-blue)}
+.contact-page .kh-phone-list--contact .kh-phone-list__label{color:var(--cp-text);font-size:13px;font-weight:var(--font-weight-bold)}
+.contact-page .kh-phone-list--contact .kh-phone-list__number{color:var(--cp-blue);font-size:13px;font-weight:var(--font-weight-extrabold)}
+.contact-page .kh-phone-list--contact.kh-phone-list--single .kh-phone-list__link{justify-content:flex-start}
 .contact-page .contact-method-whatsapp .contact-method-icon{background:#eaf8ef;color:#1da568}
 .contact-page .contact-method-instagram .contact-method-icon{background:#fff0f5;color:#d94683}
 .contact-page .contact-method-instagram .contact-method-icon svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

@@ -7,9 +7,10 @@ defined('ABSPATH')||exit;
 get_header();
 
 $contact=khaghani_get_contact_info();
-$phone=trim((string)($contact['phone']??''));
-$phone_link=khaghani_get_phone_link($phone);
-$phone_url=$phone_link?'tel:'.$phone_link:'';
+$phone_items=khaghani_get_telephone_menu_items(true);
+$primary_phone=$phone_items[0]??null;
+$phone=$primary_phone?$primary_phone['number']:'';
+$phone_url=$primary_phone?$primary_phone['href']:'';
 $whatsapp=esc_url((string)($contact['whatsapp_url']??''));
 $instagram=esc_url((string)($contact['instagram_url']??''));
 $address=trim((string)($contact['address']??''));
@@ -44,7 +45,7 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
                 <?php if($excerpt!==''): ?><p class="contact-lead"><?php echo esc_html($excerpt); ?></p><?php endif; ?>
 
                 <div class="contact-hero-actions">
-                    <?php if($phone_url): ?><a href="<?php echo esc_url($phone_url); ?>" class="contact-button contact-button-primary">
+                    <?php if($phone_url): ?><a href="<?php echo esc_url($phone_url,['tel']); ?>" class="contact-button contact-button-primary">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02Z"/></svg>
                         <?php echo esc_html(khaghani_copy('contact','contact_call')?:$phone); ?>
                     </a><?php endif; ?>
@@ -54,13 +55,13 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
                     </a>
                 </div>
 
-                <?php if($phone_url): ?><div class="contact-direct">
+                <?php if($phone_url&&count($phone_items)===1): ?><div class="contact-direct">
                     <span class="contact-direct-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02Z"/></svg>
                     </span>
                     <span>
-                        <?php khaghani_copy_line('contact','contact_direct','small'); ?>
-                        <a href="<?php echo esc_url($phone_url); ?>" dir="ltr"><?php echo esc_html($phone); ?></a>
+                        <?php if(!empty($primary_phone['label'])): ?><small><?php echo esc_html($primary_phone['label']); ?></small><?php else: khaghani_copy_line('contact','contact_direct','small'); endif; ?>
+                        <a href="<?php echo esc_url($phone_url,['tel']); ?>" dir="ltr"><?php echo esc_html($phone); ?></a>
                     </span>
                 </div><?php endif; ?>
             </div>
@@ -89,7 +90,7 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
 
 <?php if($body!==''): ?><div class="container contact-page-content"><?php echo $body; ?></div><?php endif; ?>
 
-<?php if($phone_url||$whatsapp||$instagram||$address||$email||$hours): ?>
+<?php if($phone_items||$whatsapp||$instagram||$address||$email||$hours): ?>
 <section class="contact-methods">
     <div class="container">
 
@@ -101,19 +102,16 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
 
         <div class="contact-method-grid">
 
-            <?php if($phone_url): ?><a href="<?php echo esc_url($phone_url); ?>" class="contact-method-card contact-method-call">
+            <?php if($phone_items): ?><div class="contact-method-card contact-method-call contact-method-call--list" id="contact-phones">
                 <span class="contact-method-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02Z"/></svg>
                 </span>
-                <span class="contact-method-content">
+                <div class="contact-method-content">
                     <?php khaghani_copy_line('contact','contact_phone_title','strong'); ?>
                     <?php khaghani_copy_line('contact','contact_phone_description','small'); ?>
-                    <b dir="ltr"><?php echo esc_html($phone); ?></b>
-                </span>
-                <span class="contact-method-arrow">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
-                </span>
-            </a><?php endif; ?>
+                    <?php get_template_part('template-parts/components/phone-list',null,['items'=>$phone_items,'context'=>'contact']); ?>
+                </div>
+            </div><?php endif; ?>
 
             <?php if($whatsapp): ?><a href="<?php echo esc_url($whatsapp); ?>" target="_blank" rel="noopener noreferrer" class="contact-method-card contact-method-whatsapp">
                 <span class="contact-method-icon">
@@ -177,7 +175,7 @@ $image=get_the_post_thumbnail(get_queried_object_id(),'large',['loading'=>'eager
                 <?php khaghani_copy_line('contact','contact_final_title','h2'); ?>
                 <?php khaghani_copy_line('contact','contact_final_description','p'); ?>
             </div>
-            <?php if($phone_url): ?><a href="<?php echo esc_url($phone_url); ?>" class="contact-final-button">
+            <?php if($phone_url): ?><a href="<?php echo esc_url($phone_url,['tel']); ?>" class="contact-final-button">
                 <?php echo esc_html(khaghani_copy('contact','contact_final_button')?:$phone); ?>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
             </a><?php endif; ?>

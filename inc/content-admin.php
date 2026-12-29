@@ -92,10 +92,15 @@ function khaghani_content_export(){
         $brand=get_term((int)$id,'product_brand');
         if($brand instanceof WP_Term&&!$brand->parent)$brands[]=$brand->slug;
     }
+    $contact=array_intersect_key((array)($options['header_1']??[]),khaghani_contact_defaults());
+    $phone_menu_id=khaghani_sanitize_phone_menu_id($options['header_1']['phone_menu']??0);
+    $phone_menu=$phone_menu_id?wp_get_nav_menu_object($phone_menu_id):false;
+    $contact['phone_menu']=$phone_menu instanceof WP_Term?(string)$phone_menu->term_id:'';
+    $contact['phone_menu_slug']=$phone_menu instanceof WP_Term?(string)$phone_menu->slug:'';
     return [
         'version'=>1,
         'shared'=>(array)get_option('khaghani_shared_copy',[]),
-        'contact'=>array_intersect_key((array)($options['header_1']??[]),khaghani_contact_defaults()),
+        'contact'=>$contact,
         'search'=>['suggestions'=>(string)($options['search']['suggestions']??'')],
         'brands'=>$brands,
     ];
@@ -107,7 +112,10 @@ function khaghani_content_import($json){
     if(!is_array($data)||($data['version']??null)!==1)return new WP_Error('format');
     foreach(['shared','contact','search','brands'] as $key){
         if(!isset($data[$key])||!is_array($data[$key]))return new WP_Error('format');
-        foreach($data[$key] as $value)if(!is_string($value))return new WP_Error('format');
+        foreach($data[$key] as $field=>$value){
+            if($key==='contact'&&$field==='phone_menu'&&((is_int($value)&&$value>=0)||(is_string($value)&&($value===''||ctype_digit($value)))))continue;
+            if(!is_string($value))return new WP_Error('format');
+        }
     }
     $brand_ids=[];
     foreach(array_unique($data['brands']) as $slug){
@@ -115,8 +123,10 @@ function khaghani_content_import($json){
         if(!$brand instanceof WP_Term||$brand->parent)return new WP_Error('brand');
         $brand_ids[]=$brand->term_id;
     }
+    $contact=$data['contact'];
+    $contact['phone_menu']=khaghani_resolve_imported_phone_menu($contact['phone_menu']??0,$contact['phone_menu_slug']??'');
     $options=khaghani_sanitize_options([
-        'header_1'=>$data['contact'],
+        'header_1'=>$contact,
         'search'=>$data['search'],
         'hero'=>['brands'=>$brand_ids],
     ]);

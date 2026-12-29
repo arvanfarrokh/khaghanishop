@@ -1,15 +1,13 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 $contact=khaghani_get_contact_info();
-$phone=trim((string)($contact['phone']??''));
-$phone_link=khaghani_get_phone_link($phone);
 $phone_items=khaghani_get_telephone_menu_items(true);
-$quick_phone=($phone&&$phone_link)?['href'=>'tel:'.$phone_link,'number'=>$phone]:($phone_items[0]??null);
+$quick_phone=$phone_items[0]??null;
 $address=trim((string)($contact['address']??''));
 $map_url=khaghani_get_map_url();
 $email=sanitize_email((string)($contact['email']??''));
 $hours=trim((string)($contact['hours']??''));
-$instagram=esc_url((string)($contact['instagram_url']??''));
+$instagram=khaghani_sanitize_social_url((string)($contact['instagram_url']??''));
 $shop_url=khaghani_vehicle_archive_url();
 $contact_url=khaghani_contact_page_url()?:home_url('/#contact');
 $default_category=absint(get_option('default_product_cat'));
@@ -51,7 +49,7 @@ if(is_wp_error($categories))$categories=[];
 
                     </div>
 
-                    <a href="<?php echo esc_url($instagram); ?>"
+                    <a href="<?php echo esc_url($instagram,['http','https']); ?>"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="btn-insta">

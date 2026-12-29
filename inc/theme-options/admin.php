@@ -52,12 +52,12 @@ $clean_header=[
 'phone'=>sanitize_text_field($header['phone']??$defaults['phone']),
 'phone_menu'=>khaghani_sanitize_phone_menu_id($header['phone_menu']??0),
 'address'=>sanitize_textarea_field($header['address']??$defaults['address']),
-'map_url'=>esc_url_raw($header['map_url']??$defaults['map_url']),
+'map_url'=>khaghani_sanitize_social_url((string)($header['map_url']??$defaults['map_url'])),
 'locations'=>sanitize_textarea_field($header['locations']??$defaults['locations']),
 'email'=>sanitize_email($header['email']??$defaults['email']),
 'hours'=>sanitize_text_field($header['hours']??$defaults['hours']),
-'instagram_url'=>esc_url_raw($header['instagram_url']??$defaults['instagram_url']),
-'whatsapp_url'=>esc_url_raw($header['whatsapp_url']??$defaults['whatsapp_url']),
+'instagram_url'=>khaghani_sanitize_social_url((string)($header['instagram_url']??$defaults['instagram_url'])),
+'whatsapp_url'=>khaghani_sanitize_social_url((string)($header['whatsapp_url']??$defaults['whatsapp_url'])),
 ];
 
 if(array_key_exists('social_networks_managed',$header)||array_key_exists('social_networks',$header)){
@@ -201,10 +201,15 @@ if($hook!=='toplevel_page_khaghani-settings')return;
 $uri=get_template_directory_uri();
 $dir=get_template_directory();
 wp_enqueue_media();
-wp_enqueue_style('khaghani-admin-settings',$uri.'/assets/css/admin-settings.css',[],filemtime($dir.'/assets/css/admin-settings.css'));
-wp_enqueue_script('khaghani-admin-settings',$uri.'/assets/js/admin-settings.js',[],filemtime($dir.'/assets/js/admin-settings.js'),true);
-wp_enqueue_script('khaghani-admin-hero',$uri.'/assets/js/admin-hero.js',['jquery'],filemtime($dir.'/assets/js/admin-hero.js'),true);
-wp_enqueue_script('khaghani-admin-social-networks',$uri.'/assets/js/admin-social-networks.js',[],filemtime($dir.'/assets/js/admin-social-networks.js'),true);
+$ver=wp_get_theme()->get('Version');
+$asset_ver=static function($rel) use ($dir,$ver){
+$path=$dir.$rel;
+return file_exists($path)?filemtime($path):$ver;
+};
+wp_enqueue_style('khaghani-admin-settings',$uri.'/assets/css/admin-settings.css',[],$asset_ver('/assets/css/admin-settings.css'));
+wp_enqueue_script('khaghani-admin-settings',$uri.'/assets/js/admin-settings.js',[],$asset_ver('/assets/js/admin-settings.js'),true);
+wp_enqueue_script('khaghani-admin-hero',$uri.'/assets/js/admin-hero.js',['jquery'],$asset_ver('/assets/js/admin-hero.js'),true);
+wp_enqueue_script('khaghani-admin-social-networks',$uri.'/assets/js/admin-social-networks.js',[],$asset_ver('/assets/js/admin-social-networks.js'),true);
 
 $previews=[];
 foreach(array_keys(khaghani_social_builtin_icons()) as $icon_key){

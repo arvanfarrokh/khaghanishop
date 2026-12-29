@@ -64,11 +64,13 @@ wp_enqueue_script('khaghani-product-single',$uri.$product_component.'/product-si
 }
 
 if(is_page_template('templates/page-about.php')){
-wp_enqueue_style('khaghani-about',$uri.'/assets/css/about.css',['khaghani-theme'],filemtime($dir.'/assets/css/about.css'));
+$about_css='/assets/css/about.css';
+wp_enqueue_style('khaghani-about',$uri.$about_css,['khaghani-theme'],file_exists($dir.$about_css)?filemtime($dir.$about_css):wp_get_theme()->get('Version'));
 }
 
 if(is_page_template('templates/page-contact.php')){
-wp_enqueue_style('khaghani-contact',$uri.'/assets/css/contact.css',['khaghani-theme'],filemtime($dir.'/assets/css/contact.css'));
+$contact_css='/assets/css/contact.css';
+wp_enqueue_style('khaghani-contact',$uri.$contact_css,['khaghani-theme'],file_exists($dir.$contact_css)?filemtime($dir.$contact_css):wp_get_theme()->get('Version'));
 }
 
 if(function_exists('is_cart')&&is_cart()){

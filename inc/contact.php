@@ -110,9 +110,15 @@ return [
  * Falls back to the legacy single contact phone when no valid menu items exist.
  */
 function khaghani_get_telephone_menu_items($include_fallback=true){
+static $cache=[];
+$contact=khaghani_get_contact_info();
+$menu_id=khaghani_sanitize_phone_menu_id($contact['phone_menu']??0);
+$legacy_phone=trim((string)($contact['phone']??''));
+$cache_key=$menu_id.'|'.($include_fallback?'1':'0').'|'.$legacy_phone;
+if(isset($cache[$cache_key]))return $cache[$cache_key];
+
 $items=[];
 $seen=[];
-$menu_id=khaghani_get_phone_menu_id();
 
 if($menu_id>0&&function_exists('wp_get_nav_menu_items')){
 $menu_items=wp_get_nav_menu_items($menu_id,['update_post_term_cache'=>false]);
@@ -144,8 +150,6 @@ $items[]=[
 }
 
 if(!$items&&$include_fallback){
-$contact=khaghani_get_contact_info();
-$legacy_phone=trim((string)($contact['phone']??''));
 $parsed=$legacy_phone!==''?khaghani_parse_tel_url('tel:'.$legacy_phone):null;
 if($parsed){
 $items[]=[
@@ -158,7 +162,7 @@ $items[]=[
 }
 }
 
-return $items;
+return $cache[$cache_key]=$items;
 }
 
 /** Return the primary validated phone entry (centralized menu first, legacy fallback second). */

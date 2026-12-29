@@ -32,7 +32,7 @@ $contact=khaghani_get_contact_info();
 $value=$contact['phone']??'';
 ?>
 <input type="tel" id="khaghani_header_1_phone" name="khaghani_options[header_1][phone]" value="<?php echo esc_attr($value); ?>" class="regular-text" dir="ltr" placeholder="09127095231">
-<p class="description">این شماره در هدر، دکمه تماس سریع موبایل و به‌عنوان شماره جایگزین (در صورت انتخاب نشدن منوی تلفن) در فوتر و صفحه تماس استفاده می‌شود.</p>
+<p class="description">این شماره در هدر و به‌عنوان شماره جایگزین (در صورت انتخاب نشدن منوی تلفن) در فوتر، دکمه تماس سریع موبایل و صفحه تماس استفاده می‌شود.</p>
 <?php
 }
 

@@ -8,7 +8,7 @@ add_action('after_setup_theme',static function(){
 });
 
 function khaghani_rank_math_article_search(){
-    return is_search()&&'post'===get_query_var('post_type');
+    return function_exists('khaghani_is_article_search')?khaghani_is_article_search():(is_search()&&'post'===get_query_var('post_type'));
 }
 
 function khaghani_rank_math_article_index(){
@@ -63,7 +63,7 @@ function khaghani_rank_math_article_breadcrumbs($crumbs){
         return $crumbs;
     }
     if(khaghani_articles_page_id()||(!$index&&!is_singular('post')&&!khaghani_is_article_archive()&&!khaghani_rank_math_article_search()))return $crumbs;
-    if(!$index&&!\RankMath\Helper::get_settings('general.breadcrumbs_blog_page'))return $crumbs;
+    if(!$index&&class_exists('\RankMath\Helper')&&!\RankMath\Helper::get_settings('general.breadcrumbs_blog_page'))return $crumbs;
 
     $url=khaghani_articles_url();
     foreach($crumbs as $crumb){
@@ -76,7 +76,9 @@ function khaghani_rank_math_article_breadcrumbs($crumbs){
     }
     $first_url=$crumbs[0][1]??'';
     $home_links=[untrailingslashit(home_url())];
-    $home_links[]=untrailingslashit(\RankMath\Helper::get_settings('general.breadcrumbs_home_link',home_url()));
+    if(class_exists('\RankMath\Helper')){
+        $home_links[]=untrailingslashit(\RankMath\Helper::get_settings('general.breadcrumbs_home_link',home_url()));
+    }
     $position=$first_url!==''&&in_array(untrailingslashit($first_url),$home_links,true)?1:0;
     array_splice($crumbs,$position,0,[[khaghani_articles_label(),$url,'hide_in_schema'=>false]]);
     return $crumbs;

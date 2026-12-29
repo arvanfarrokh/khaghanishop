@@ -33,9 +33,9 @@ $home_css='/assets/css/home.css';
 wp_enqueue_style('khaghani-home',$uri.$home_css,['khaghani-storefront','khaghani-search','khaghani-brand-catalog'],filemtime($dir.$home_css));
 }
 
-if((is_home()&&(!is_front_page()||khaghani_is_article_index_request()))||is_singular('post')||khaghani_is_article_archive()||(is_search()&&'post'===get_query_var('post_type'))){
+if(khaghani_is_article_blog_view()){
     $article_css='/assets/css/articles.css';
-    wp_enqueue_style('khaghani-articles',$uri.$article_css,['khaghani-theme'],filemtime($dir.$article_css));
+    wp_enqueue_style('khaghani-articles',$uri.$article_css,['khaghani-theme'],file_exists($dir.$article_css)?filemtime($dir.$article_css):wp_get_theme()->get('Version'));
 }
 
 if(is_singular('post')&&comments_open()&&get_option('thread_comments')){

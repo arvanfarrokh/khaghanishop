@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 get_header();
-if(is_search()&&'post'===get_query_var('post_type')){
+if(khaghani_is_article_search()){
     get_template_part('template-parts/articles/archive');
     get_footer();
     return;

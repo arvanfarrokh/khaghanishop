@@ -15,6 +15,7 @@ require_once get_template_directory().'/inc/theme-options/admin.php';
 require_once get_template_directory().'/inc/metaboxes/page-header.php';
 require_once get_template_directory().'/inc/template-functions.php';
 require_once get_template_directory().'/inc/articles.php';
+require_once get_template_directory().'/inc/seo-fallback.php';
 require_once get_template_directory().'/inc/search.php';
 require_once get_template_directory().'/inc/navigation/mega-menu.php';
 require_once get_template_directory().'/inc/woocommerce/bootstrap.php';

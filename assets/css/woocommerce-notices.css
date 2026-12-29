@@ -1,0 +1,250 @@
+.kh-header-notice-stack { display: contents; }
+
+.kh-header-notice-stack:has(> .kh-woocommerce-notice-region) {
+  display: block;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+}
+
+.kh-header-notice-stack:has(> .kh-woocommerce-notice-region) > .site-header-1 {
+  position: relative;
+}
+
+@media (min-width: 601px) {
+  .admin-bar .kh-header-notice-stack { inset-block-start: 46px; }
+}
+
+@media (min-width: 783px) {
+  .admin-bar .kh-header-notice-stack { inset-block-start: 32px; }
+}
+
+.kh-woocommerce-notice-region {
+  width: min(1180px, calc(100% - 32px));
+  max-height: 30vh;
+  max-height: 30dvh;
+  margin-inline: auto;
+  padding-block: 10px 2px;
+  overflow-y: auto;
+}
+
+.woocommerce-notices-wrapper:empty,
+.wc-block-components-notices:empty { display: none; }
+
+.woocommerce-notices-wrapper,
+.wc-block-components-notices {
+  display: grid;
+  gap: 8px;
+  margin-block: 12px;
+}
+
+.kh-woocommerce-notice-region .woocommerce-notices-wrapper { margin: 0; }
+
+body:not(.wp-admin) :is(
+  .woocommerce-error, .woocommerce-info:where(:not(.cart-empty)), .woocommerce-message, .woocommerce-warning,
+  .wc-block-components-notice-banner, .kh-archive-error,
+  .notice:where(.notice-info, .notice-success, .notice-error, .notice-warning),
+  .comment-awaiting-moderation, .must-log-in, .no-comments, .post-password-form > :where(p:first-of-type)
+) {
+  --kh-notice-accent: var(--primary-blue);
+  --kh-notice-surface: #f1f7ff;
+  --kh-notice-ink: var(--primary-dark);
+  --kh-notice-border: #ccdef4;
+  --kh-notice-badge: #dcecff;
+  --kh-notice-mark: "i";
+  --kh-notice-icon-size: 26px;
+  --kh-notice-pad: 12px;
+  position: relative;
+  display: block;
+  margin-block: 10px;
+  margin-inline: 0;
+  padding-block: var(--kh-notice-pad);
+  padding-inline: calc(var(--kh-notice-icon-size) + 2 * var(--kh-notice-pad)) var(--kh-notice-pad);
+  border: 1px solid var(--kh-notice-border);
+  border-inline-start: 3px solid var(--kh-notice-accent);
+  border-radius: var(--radius-md);
+  background: var(--kh-notice-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--kh-notice-ink);
+  font: 500 13px/1.85 var(--font-primary);
+  text-align: start;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+body:not(.wp-admin) :is(.woocommerce-message, .wc-block-components-notice-banner.is-success, .notice.notice-success) {
+  --kh-notice-accent: var(--success-green);
+  --kh-notice-surface: #f0faf4;
+  --kh-notice-ink: #14563a;
+  --kh-notice-border: #c1e4cf;
+  --kh-notice-badge: #d9f3e3;
+  --kh-notice-mark: "✓";
+}
+
+body:not(.wp-admin) :is(.woocommerce-error, .wc-block-components-notice-banner.is-error, .notice.notice-error, .kh-archive-error) {
+  --kh-notice-accent: var(--danger-red);
+  --kh-notice-surface: #fff3f3;
+  --kh-notice-ink: #882b36;
+  --kh-notice-border: #f0c9cd;
+  --kh-notice-badge: #fce0e3;
+  --kh-notice-mark: "×";
+}
+
+body:not(.wp-admin) :is(.woocommerce-warning, .wc-block-components-notice-banner.is-warning, .notice.notice-warning, .comment-awaiting-moderation) {
+  --kh-notice-accent: var(--warning-amber);
+  --kh-notice-surface: #fff8eb;
+  --kh-notice-ink: #75470f;
+  --kh-notice-border: #f1d6ac;
+  --kh-notice-badge: #ffebcb;
+  --kh-notice-mark: "!";
+}
+
+body:not(.wp-admin) :is(
+  .woocommerce-error, .woocommerce-info:where(:not(.cart-empty)), .woocommerce-message, .woocommerce-warning,
+  .kh-archive-error, .notice:where(.notice-info, .notice-success, .notice-error, .notice-warning),
+  .comment-awaiting-moderation, .must-log-in, .no-comments, .post-password-form > :where(p:first-of-type)
+)::before {
+  position: absolute;
+  inset: auto;
+  inset-inline-start: var(--kh-notice-pad);
+  inset-block-start: var(--kh-notice-pad);
+  display: grid;
+  width: var(--kh-notice-icon-size);
+  height: var(--kh-notice-icon-size);
+  place-items: center;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--kh-notice-badge);
+  color: var(--kh-notice-ink);
+  content: var(--kh-notice-mark);
+  font: 800 15px/1 var(--font-primary);
+}
+
+body:not(.wp-admin) :is(.woocommerce-error, .woocommerce-info:not(.cart-empty), .woocommerce-message, .woocommerce-warning)::after {
+  display: block;
+  clear: both;
+  content: "";
+}
+
+body:not(.wp-admin) .woocommerce-notices-wrapper > :is(.woocommerce-error, .woocommerce-info:not(.cart-empty), .woocommerce-message, .woocommerce-warning),
+body:not(.wp-admin) .wc-block-components-notices > .wc-block-components-notice-banner { margin-block: 0; }
+
+body:not(.wp-admin) .woocommerce-error > li {
+  margin: 0;
+  list-style: none;
+}
+
+body:not(.wp-admin) .woocommerce-error > li + li {
+  padding-block-start: 5px;
+  border-block-start: 1px solid var(--kh-notice-border);
+  margin-block-start: 5px;
+}
+
+body:not(.wp-admin) :is(
+  .woocommerce-error, .woocommerce-info:not(.cart-empty), .woocommerce-message, .woocommerce-warning,
+  .wc-block-components-notice-banner, .kh-archive-error, .notice:is(.notice-info, .notice-success, .notice-error, .notice-warning),
+  .must-log-in
+) a {
+  color: inherit;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body:not(.wp-admin) :is(
+  .woocommerce-error, .woocommerce-info:not(.cart-empty), .woocommerce-message, .woocommerce-warning,
+  .wc-block-components-notice-banner
+) :is(a.button, button.button, a.wc-forward) {
+  display: inline-flex;
+  float: none;
+  min-height: 32px;
+  max-width: 100%;
+  align-items: center;
+  margin: 2px 0;
+  margin-inline-end: 8px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--primary-blue);
+  color: var(--white);
+  font: 700 12px/1.55 var(--font-primary);
+  opacity: 1;
+  text-decoration: none;
+  white-space: normal;
+}
+
+body:not(.wp-admin) :is(
+  .woocommerce-error, .woocommerce-info:not(.cart-empty), .woocommerce-message, .woocommerce-warning,
+  .wc-block-components-notice-banner
+) :is(a.button, button.button, a.wc-forward):hover {
+  background: var(--primary-dark);
+  color: var(--white);
+}
+
+body:not(.wp-admin) .wc-block-components-notice-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-inline: var(--kh-notice-pad);
+}
+
+body:not(.wp-admin) .wc-block-components-notice-banner > svg {
+  flex: 0 0 var(--kh-notice-icon-size);
+  width: var(--kh-notice-icon-size);
+  height: var(--kh-notice-icon-size);
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--kh-notice-badge);
+  fill: var(--kh-notice-ink);
+}
+
+body:not(.wp-admin) .wc-block-components-notice-banner > .wc-block-components-notice-banner__content {
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+  font: inherit;
+}
+
+.wc-block-components-notice-banner__summary { font-weight: 750; }
+
+body:not(.wp-admin) .wc-block-components-notice-banner > .wc-block-components-button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: var(--radius-sm);
+  background: var(--kh-notice-badge);
+  color: var(--kh-notice-ink);
+}
+
+body:not(.wp-admin) .wc-block-components-notice-banner > .wc-block-components-button:hover {
+  background: var(--kh-notice-border);
+}
+
+.wc-block-components-notice-banner > .wc-block-components-button > svg { fill: currentColor; }
+
+body:not(.wp-admin) :is(.wc-block-components-validation-error, .wc-block-components-validation-error p) {
+  color: #882b36;
+  font: 650 12px/1.7 var(--font-primary);
+}
+
+@media (max-width: 900px) {
+  .kh-header-notice-stack:has(> .kh-woocommerce-notice-region) { z-index: 1200; }
+}
+
+@media (max-width: 767px) {
+  .kh-woocommerce-notice-region {
+    width: calc(100% - 20px);
+    padding-block-start: 8px;
+  }
+
+  body:not(.wp-admin) :is(
+    .woocommerce-error, .woocommerce-info:where(:not(.cart-empty)), .woocommerce-message, .woocommerce-warning,
+    .wc-block-components-notice-banner, .kh-archive-error,
+    .notice:where(.notice-info, .notice-success, .notice-error, .notice-warning),
+    .comment-awaiting-moderation, .must-log-in, .no-comments, .post-password-form > :where(p:first-of-type)
+  ) {
+    --kh-notice-icon-size: 22px;
+    --kh-notice-pad: 9px;
+  }
+}

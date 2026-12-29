@@ -1,0 +1,45 @@
+.floating-search-section{margin-top:-45px;position:relative;z-index:10;margin-bottom:40px}
+.floating-search-card{background:var(--white);border-radius:var(--radius-xl);padding:24px 28px;box-shadow:0 12px 35px rgba(18,96,213,.12);border:1px solid var(--border-color)}
+.search-input-group{display:flex;gap:12px}
+.search-input-wrapper{position:relative;flex:1;min-width:0}
+.search-input-wrapper input[type=search]{width:100%;height:52px;padding:0 48px 0 16px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-light);font-size:14px;outline:none;transition:var(--transition)}
+.search-input-wrapper input[type=search]:focus{border-color:var(--primary-blue);background:var(--white);box-shadow:0 0 0 4px rgba(18,96,213,.1)}
+.search-input-wrapper .search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.btn-search-primary{background:linear-gradient(135deg,var(--primary-blue),var(--primary-dark));color:var(--white);font-size:15px;font-weight:700;padding:0 32px;border:0;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--transition);box-shadow:0 4px 12px rgba(18,96,213,.3);cursor:pointer;flex-shrink:0}
+.btn-search-primary:hover{opacity:.95;transform:translateY(-1px)}
+.quick-tags{margin-top:14px;padding-top:12px;border-top:1px solid #F1F5F9;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.quick-tags-title{font-size:12px;font-weight:700;color:var(--text-muted);margin-left:4px}
+.pill-tag{background:var(--bg-light);border:1px solid var(--border-color);padding:5px 12px;border-radius:50px;font-size:12px;color:var(--text-dark);cursor:pointer;transition:var(--transition)}
+.pill-tag:hover{background:var(--accent-blue-light);border-color:var(--primary-blue);color:var(--primary-blue)}
+.search-live-results{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px);transition:grid-template-rows .3s ease,opacity .25s ease,transform .3s ease}
+.search-live-results.is-open{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
+.search-live-results-inner{min-height:0;overflow:hidden}
+.search-live-results.is-open .search-live-results-inner{padding-top:12px}
+.search-result-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--bg-light);border:1px solid var(--border-color);border-radius:var(--radius-md);color:var(--text-dark);font-size:13px;font-weight:600;text-decoration:none;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.search-result-image{display:block;width:56px;height:56px;flex:0 0 56px;object-fit:contain;border-radius:8px;background:var(--white)}
+.search-result-content{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}
+.search-result-title{display:-webkit-box;max-width:100%;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;line-height:1.65}
+.search-result-meta{max-width:100%;overflow:hidden;color:var(--text-muted);font-size:10px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.search-result-price{color:var(--primary-dark);font-size:11px;font-weight:800}
+.search-result-item+.search-result-item{margin-top:7px}
+.search-result-item:hover{background:var(--accent-blue-light);border-color:var(--primary-blue);color:var(--primary-blue)}
+.search-result-item svg{width:17px;height:17px;flex-shrink:0;color:var(--primary-blue);transition:transform .2s ease}
+.search-result-item:hover svg{transform:translateX(-3px)}
+.search-result-message{padding:14px;text-align:center;color:var(--text-muted);font-size:13px;background:var(--bg-light);border-radius:var(--radius-md)}
+@media(max-width:600px){
+.floating-search-section{margin-top:-28px;margin-bottom:28px}
+.floating-search-card{padding:16px;border-radius:var(--radius-lg)}
+.search-input-group{gap:8px}
+.search-input-wrapper input[type=search]{height:48px;font-size:12px;padding-right:42px}
+.search-input-wrapper .search-icon{right:13px;width:18px;height:18px}
+.btn-search-primary{padding:0 14px;font-size:12px;gap:5px}
+.btn-search-primary svg{width:16px;height:16px}
+.quick-tags{gap:7px}
+.quick-tags-title{width:100%;margin-bottom:2px}
+.pill-tag{font-size:11px;padding:5px 10px}
+.search-result-item{font-size:12px;padding:11px}
+.search-result-image{width:48px;height:48px;flex-basis:48px}
+}
+@media(prefers-reduced-motion:reduce){
+.search-live-results,.search-result-item,.search-result-item svg{transition:none}
+}

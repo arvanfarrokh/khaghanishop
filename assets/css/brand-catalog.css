@@ -1,0 +1,36 @@
+.khaghani-brand-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-block:24px 38px}
+.khaghani-brand-cards .brand-card{height:100%;min-width:0}
+.khaghani-brand-cards .brand-card-header{gap:12px;align-items:flex-start}
+.khaghani-brand-cards .brand-card-heading{display:grid;gap:4px;min-width:0}
+.khaghani-brand-cards .brand-card-heading h3{margin:0}
+.khaghani-brand-cards .brand-latin-name{color:var(--text-muted);font-size:10px;letter-spacing:.06em}
+.khaghani-brand-cards .brand-badge-pill{flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.khaghani-brand-cards .brand-card-media{display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#f8fbff,#eef4fb)}
+.khaghani-brand-cards .brand-card-media img{object-fit:contain}
+.brand-image-placeholder{display:grid;width:100%;height:100%;place-items:center;color:#7790ae;font-size:42px}
+.khaghani-brand-widget{margin-block:20px 40px}
+.kbw-heading{margin:0 0 18px;color:var(--text-dark);font-size:20px;font-weight:800}
+.kbw-brand-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.kbw-brand-tab{min-height:38px;padding:8px 15px;border:1px solid #dfe7f1;border-radius:999px;background:#fff;color:#53657b;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+.kbw-brand-tab:hover,.kbw-brand-tab:focus-visible{border-color:#9bbbe9;color:#1558b4}
+.kbw-brand-tab.is-active{border-color:#1260d5;background:#1260d5;color:#fff;box-shadow:0 5px 14px rgba(18,96,213,.2)}
+.kbw-brand-section{margin-block:0 30px}
+.kbw-brand-title{margin:0 0 15px;padding:0 0 10px;border-bottom:1px solid #e6edf5;color:#25364c;font-size:17px;font-weight:800}
+.kbw-model-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kbw-model-grid .car-item-card{min-width:0;min-height:100%;border-radius:14px}
+.kbw-model-grid .car-item-thumb{height:168px;padding:16px;background:linear-gradient(145deg,#fbfcfe,#f0f4f8)}
+.kbw-model-grid .car-item-thumb img{object-fit:contain}
+.kbw-model-grid .car-brand-badge{inset-inline-start:9px;inset-block-start:9px;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:#334155;padding:4px 9px;color:#fff;font-size:9px}
+.kbw-model-grid .car-item-info{min-height:68px;align-items:center}
+.kbw-model-grid .car-item-info>div{min-width:0}
+.kbw-model-grid .car-item-name{font-size:13px;line-height:1.7}
+.kbw-model-grid .car-item-year{margin-top:2px;color:#8794a5;font-size:10px}
+.kbw-model-grid .btn-view-parts{flex:0 0 auto}
+.car-item-placeholder{display:grid;width:100%;height:100%;place-items:center;color:#8194aa;font-size:38px}
+.car-item-card:focus-visible{outline:3px solid rgba(18,96,213,.45);outline-offset:3px}
+.khaghani-widget-message{display:grid;gap:5px;margin-block:16px;padding:16px;border:1px solid #f3d2d2;border-radius:12px;background:#fff8f8;color:#8c3030}
+.khaghani-widget-message small{color:#7d6a6a}
+@media(max-width:1024px){.kbw-model-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.khaghani-brand-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.kbw-model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.khaghani-brand-cards{gap:12px}.kbw-brand-tabs{gap:6px}.kbw-brand-tab{padding-inline:12px}}
+@media(max-width:480px){.kbw-model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kbw-model-grid .car-item-thumb{height:125px;padding:10px}.kbw-model-grid .car-item-info{align-items:flex-start;flex-direction:column;gap:8px;padding:10px}.kbw-model-grid .car-item-info>div{width:100%}.kbw-model-grid .btn-view-parts{font-size:10px}.khaghani-brand-cards{grid-template-columns:1fr;gap:12px}.khaghani-brand-cards .brand-card-media{height:150px}}
+@media(max-width:360px){.kbw-model-grid{grid-template-columns:1fr}}

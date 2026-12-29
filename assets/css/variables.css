@@ -1,0 +1,47 @@
+@font-face{
+font-family:'Vazirmatn';
+src:url('../fonts/Vazirmatn-VariableFont_wght.woff2') format('woff2'),
+    url('../fonts/Vazirmatn-VariableFont_wght.ttf') format('truetype');
+font-weight:100 900;
+font-style:normal;
+font-display:swap
+}
+:root{
+--primary-blue:#1260D5;
+--primary-dark:#0B397B;
+--success-green:#16A34A;
+--danger-red:#DC2626;
+--warning-amber:#D97706;
+--accent-blue-light:#EBF3FD;
+--bg-light:#F7F8FA;
+--text-dark:#1D2024;
+--text-muted:#64748B;
+--border-color:#E2E8F0;
+--footer-bg:#1D2024;
+--white:#FFFFFF;
+--hyundai-blue:#002C6C;
+--kia-red:#BB162B;
+--ssangyong-navy:#1A2942;
+--radius-sm:8px;
+--radius-md:12px;
+--radius-lg:18px;
+--radius-xl:24px;
+--shadow-sm:0 2px 6px rgba(0,0,0,.04);
+--shadow-md:0 4px 14px rgba(18,96,213,.08);
+--shadow-lg:0 10px 30px rgba(18,96,213,.12);
+--shadow-sticky:0 -5px 20px rgba(0,0,0,.06);
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:20px;
+--space-6:24px;
+--space-8:32px;
+--transition:all .25s ease-in-out;
+--font-primary:'Vazirmatn',sans-serif;
+--font-weight-regular:400;
+--font-weight-medium:500;
+--font-weight-semibold:600;
+--font-weight-bold:700;
+--font-weight-extrabold:800;
+}
